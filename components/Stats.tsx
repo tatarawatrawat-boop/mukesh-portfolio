@@ -1,11 +1,37 @@
 import { LayoutGrid, Layers, Tag, HeartHandshake } from "lucide-react";
 import Reveal from "./Reveal";
+import { projects, categories } from "@/data/portfolio";
+import { services } from "@/data/services";
+
+// Brand statement (stored as data rather than hardcoded inline in the UI).
+const CLIENT_FOCUSED = "100%";
+
+// Derived from real data sources below — no hardcoded counts.
+// "All" is a filter option, not a category, so it is excluded from the count.
+const serviceCategories = categories.filter((c) => c !== "All");
+const uniqueServiceCategories = new Set(serviceCategories).size;
 
 const stats = [
-  { value: "4", label: "Creative Projects", Icon: LayoutGrid },
-  { value: "6", label: "Design Services", Icon: Layers },
-  { value: "2", label: "Service Categories", Icon: Tag },
-  { value: "100%", label: "Client-Focused", Icon: HeartHandshake },
+  {
+    value: String(projects.length),
+    label: "Creative Projects",
+    Icon: LayoutGrid,
+  },
+  {
+    value: String(services.length),
+    label: "Design Services",
+    Icon: Layers,
+  },
+  {
+    value: String(uniqueServiceCategories),
+    label: "Service Categories",
+    Icon: Tag,
+  },
+  {
+    value: CLIENT_FOCUSED,
+    label: "Client-Focused",
+    Icon: HeartHandshake,
+  },
 ];
 
 export default function Stats() {
